@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: meelis-com
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: APP_SECRET
+        generateValue: true
+      - key: EDITOR_PASSWORD
+        value: edvyn004
+      - key: DATABASE_URL
+        fromDatabase:
+          name: meelis-com-db
+          property: connectionString
+
+databases:
+  - name: meelis-com-db
+    plan: free
